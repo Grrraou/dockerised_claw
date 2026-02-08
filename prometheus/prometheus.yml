@@ -1,0 +1,15 @@
+# Prometheus scrape config for the starter stack.
+# Add OpenClaw, Ollama, n8n, etc. when they expose metrics.
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: grafana
+    static_configs:
+      - targets: ["grafana:3000"]
